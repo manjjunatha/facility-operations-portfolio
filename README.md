@@ -7,7 +7,7 @@ Four projects on facility operations: maintenance SLA tracking, vendor evaluatio
 |---|---|---|---|
 | 1 | [Facility Maintenance & SLA Tracker](01-facility-maintenance-sla-tracker/) | Excel, Python | Logs maintenance tickets, flags SLA breaches automatically, tracks preventive maintenance, and reports KPIs on a dashboard. **Built on 5,000 real NYC 311 complaints.** Includes a 3-minute explainer video. |
 | 2 | [Vendor Evaluation & Cost Analysis Dashboard](02-vendor-evaluation-dashboard/) | Excel, Power BI | Weighted vendor scorecard (cost, delivery, quality, complaints), spend analysis by category, vendor and month, plus a Power BI build guide with DAX. |
-| 3 | [Workspace Occupancy & Energy Monitor](03-workspace-occupancy-energy-monitor/) | ESP32, sensors, Python, Excel | PIR / light / current sensors flag lights or AC left on in empty rooms; an Excel report shows energy wasted and under-used rooms. |
+| 3 | [Workspace Occupancy & Energy Monitor](https://github.com/manjjunatha/Workspace_Occupancy_Energy_Monitor) *(own repo)* | ESP32, sensors, JavaScript, Python, Excel | PIR / light / current sensors flag lights or AC left on in empty rooms; an Excel report shows energy wasted and under-used rooms. **Runs without hardware:** a browser simulator and a [Wokwi online build](https://wokwi.com/projects/482093147095088129), verified against the firmware. |
 | 4 | [SLA Report Bot](04-sla-report-bot/) | Python (pandas, openpyxl) | Drop in **any** ticket file (CSV or Excel) and get a rule-based SLA report. It auto-detects columns, follows an editable rulebook, checks data quality and keeps an audit trail. |
 
 ## Highlights
@@ -17,7 +17,7 @@ Four projects on facility operations: maintenance SLA tracking, vendor evaluatio
 
 ## Data and honesty notes
 - Project 1 uses real public data (NYC Open Data, 311 Service Requests). Its SLA targets are the tracker's own assumptions.
-- Projects 2 and 3 use clearly labelled **sample/simulated data** to demonstrate the models. Project 3's firmware still needs to be built and tested on hardware.
+- Projects 2 and 3 use clearly labelled **sample/simulated data** to demonstrate the models. Project 3's firmware is tested in the Wokwi simulator and against its software version; a physical build is the next step.
 - Each project's README lists its assumptions and limitations.
 
 ## Requirements
