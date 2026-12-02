@@ -1,0 +1,33 @@
+// ===== SLA Report Bot v2.0 - DAX measures (already inside SLA_Dashboard.pbip) =====
+// Only needed if you build your own report: Fact_Tickets > New measure > paste one line.
+
+Tickets = COUNTROWS ( Fact_Tickets )
+Tickets in Scope = CALCULATE ( COUNTROWS ( Fact_Tickets ), Fact_Tickets[IsExcluded] = 0 )
+Met = SUM ( Fact_Tickets[IsMet] )
+Breached = SUM ( Fact_Tickets[IsBreached] )
+Closed Scored = [Met] + [Breached]
+SLA Compliance % = DIVIDE ( [Met], [Closed Scored] )
+Compliance Target = 0.9
+SLA RAG = VAR c = [SLA Compliance %] RETURN SWITCH ( TRUE (), ISBLANK ( c ), "No data", c >= [Compliance Target], "GREEN", c >= [Compliance Target] - 0.1, "AMBER", "RED" )
+RAG Colour = SWITCH ( [SLA RAG], "GREEN", "#2E7D32", "AMBER", "#F9A825", "RED", "#C62828", "#9E9E9E" )
+Breach Rate % = DIVIDE ( [Breached], [Closed Scored] )
+Open Tickets = SUM ( Fact_Tickets[IsOpen] )
+Open Overdue = SUM ( Fact_Tickets[IsOverdue] )
+Open At Risk = SUM ( Fact_Tickets[IsAtRisk] )
+Open On Hold = SUM ( Fact_Tickets[IsOnHold] )
+Data Issues = SUM ( Fact_Tickets[IsDataIssue] )
+Avg TAT (days) = AVERAGE ( Fact_Tickets[TATDays] )
+Median TAT (days) = MEDIAN ( Fact_Tickets[TATDays] )
+P90 TAT (days) = PERCENTILEX.INC ( FILTER ( Fact_Tickets, NOT ISBLANK ( Fact_Tickets[TATDays] ) ), Fact_Tickets[TATDays], 0.9 )
+Avg Overrun (days) = CALCULATE ( AVERAGE ( Fact_Tickets[OverrunDays] ), Fact_Tickets[IsBreached] = 1 )
+Days Overdue = CALCULATE ( SUM ( Fact_Tickets[OverrunDays] ), Fact_Tickets[IsOverdue] = 1 )
+Expected Breaches = [Closed Scored] * CALCULATE ( [Breach Rate %], ALLSELECTED () )
+Excess Breaches = [Breached] - [Expected Breaches]
+Breach Lift = DIVIDE ( [Breach Rate %], CALCULATE ( [Breach Rate %], ALLSELECTED () ) )
+Share of Breaches % = DIVIDE ( [Breached], CALCULATE ( [Breached], ALLSELECTED () ) )
+Compliance Prev Month = CALCULATE ( [SLA Compliance %], DATEADD ( Dim_Date[Date], -1, MONTH ) )
+Compliance MoM Change = IF ( ISBLANK ( [Compliance Prev Month] ), BLANK (), [SLA Compliance %] - [Compliance Prev Month] )
+Tickets Raised = [Tickets in Scope]
+Tickets Closed = CALCULATE ( COUNTROWS ( Fact_Tickets ), USERELATIONSHIP ( Fact_Tickets[ClosedDate], Dim_Date[Date] ), Fact_Tickets[IsExcluded] = 0, NOT ISBLANK ( Fact_Tickets[ClosedDate] ) )
+Response Compliance % = DIVIDE ( SUM ( Fact_Tickets[IsResponseMet] ), SUM ( Fact_Tickets[IsResponseMet] ) + SUM ( Fact_Tickets[IsResponseBreached] ) )
+Reopen Rate % = DIVIDE ( SUM ( Fact_Tickets[IsReopened] ), [Closed Scored] )

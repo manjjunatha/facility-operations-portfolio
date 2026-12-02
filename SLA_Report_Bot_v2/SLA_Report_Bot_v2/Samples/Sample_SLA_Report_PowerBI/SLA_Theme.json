@@ -1,0 +1,41 @@
+{
+  "name": "SLA Report Bot",
+  "dataColors": [
+    "#1F3864",
+    "#2E75B6",
+    "#70AD47",
+    "#C00000",
+    "#FFC000",
+    "#ED7D31",
+    "#A5A5A5",
+    "#5B9BD5",
+    "#264478",
+    "#9E480E"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1F3864",
+  "tableAccent": "#2E75B6",
+  "good": "#2E7D32",
+  "neutral": "#F9A825",
+  "bad": "#C62828",
+  "maximum": "#1F3864",
+  "center": "#F9A825",
+  "minimum": "#C62828",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#1F3864"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#1F3864"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#404040"
+    }
+  }
+}

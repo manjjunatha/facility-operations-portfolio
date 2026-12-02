@@ -1,0 +1,191 @@
+{
+  "_about": "SLA rulebook for the SLA Report Bot v2 - IT service desk profile (ITIL-style P1-P4, business hours). Typical targets only: replace them with the targets in your own SLA.",
+  "report_title": "IT Service Desk SLA Report",
+  "organisation": "",
+  "columns": {
+    "_about": "Leave a value empty to let the bot auto-detect the column. Otherwise type the exact column name from your file.",
+    "id": "",
+    "created": "",
+    "created_time": "",
+    "closed": "",
+    "closed_time": "",
+    "responded": "",
+    "status": "",
+    "priority": "",
+    "impact": "",
+    "urgency": "",
+    "category": "",
+    "location": "",
+    "assignee": "",
+    "description": "",
+    "paused": "",
+    "reopened": ""
+  },
+  "date_format": {
+    "_about": "day_first: true for 25/11/2026 (India/UK), false for 11/25/2026 (US), 'auto' = decide from unambiguous dates in the file. ambiguous_default is used only when every date could be read both ways.",
+    "day_first": "auto",
+    "ambiguous_default": "day_first"
+  },
+  "response_targets_hours": {
+    "_about": "First-response targets in business hours.",
+    "Critical": 0.25,
+    "High": 1,
+    "Medium": 4,
+    "Low": 8
+  },
+  "default_priority": "Medium",
+  "priority_aliases": {
+    "_about": "Values found in a priority column are mapped to the four standard priorities (case-insensitive; 'P1 - Critical', 'Sev 2', 'HIGH!!' also work). Built-in aliases are added automatically.",
+    "Critical": [
+      "critical",
+      "p1",
+      "1",
+      "urgent",
+      "emergency",
+      "sev1",
+      "severity 1",
+      "very high",
+      "immediate",
+      "blocker"
+    ],
+    "High": [
+      "high",
+      "p2",
+      "2",
+      "major",
+      "sev2",
+      "severity 2",
+      "important"
+    ],
+    "Medium": [
+      "medium",
+      "p3",
+      "3",
+      "normal",
+      "moderate",
+      "sev3",
+      "severity 3",
+      "standard"
+    ],
+    "Low": [
+      "low",
+      "p4",
+      "4",
+      "p5",
+      "5",
+      "minor",
+      "trivial",
+      "sev4",
+      "severity 4",
+      "planning"
+    ]
+  },
+  "priority_matrix": {
+    "_about": "ITIL-style impact x urgency matrix, used when the file has Impact and Urgency columns but no usable priority. Key = 'Impact|Urgency'.",
+    "High|High": "Critical",
+    "High|Medium": "High",
+    "Medium|High": "High",
+    "High|Low": "Medium",
+    "Medium|Medium": "Medium",
+    "Low|High": "Medium",
+    "Medium|Low": "Low",
+    "Low|Medium": "Low",
+    "Low|Low": "Low"
+  },
+  "category_priority": {
+    "_about": "Used when there is no usable priority (or matrix). Exact category names first, then keywords. search_description = also look for keywords in the description column.",
+    "search_description": true,
+    "exact": {},
+    "keywords": {
+      "Critical": [
+        "outage",
+        "down for all",
+        "system down",
+        "data breach",
+        "security incident",
+        "ransomware",
+        "server down"
+      ],
+      "High": [
+        "cannot login",
+        "can't login",
+        "vpn",
+        "email down",
+        "network down",
+        "payment failed"
+      ],
+      "Low": [
+        "how to",
+        "request access",
+        "new laptop",
+        "password reset",
+        "question"
+      ]
+    }
+  },
+  "clock": {
+    "_about": "mode: calendar (every hour counts), business_days (weekends + holidays skipped), business_hours (only work_start-work_end on working days count; targets in days then mean working days).",
+    "mode": "business_hours",
+    "weekend_days": [
+      "Sat",
+      "Sun"
+    ],
+    "work_start": "09:00",
+    "work_end": "18:00",
+    "holidays": []
+  },
+  "closed_statuses": [
+    "closed",
+    "resolved",
+    "completed",
+    "done",
+    "fixed",
+    "rectified",
+    "cancelled",
+    "canceled"
+  ],
+  "excluded_statuses": [
+    "cancelled",
+    "canceled",
+    "duplicate",
+    "invalid",
+    "rejected",
+    "spam",
+    "withdrawn",
+    "test"
+  ],
+  "paused_statuses": [
+    "on hold",
+    "pending customer",
+    "pending user",
+    "awaiting user",
+    "awaiting customer",
+    "waiting for customer",
+    "pending vendor",
+    "awaiting vendor",
+    "awaiting change",
+    "suspended"
+  ],
+  "paused_unit": "hours",
+  "as_of": {
+    "_about": "Date used to judge open tickets. 'today', 'latest' (latest date in the data - use for old extracts), or a date like 2026-11-25.",
+    "value": "today"
+  },
+  "at_risk_threshold": 0.75,
+  "compliance_target": 0.9,
+  "rag_amber_margin": 0.1,
+  "breakdowns": [
+    "priority",
+    "category",
+    "location",
+    "assignee"
+  ],
+  "top_n": 15,
+  "sla_targets_hours": {
+    "_about": "Resolution targets in BUSINESS hours (see clock).",
+    "Critical": 4,
+    "High": 8,
+    "Medium": 24,
+    "Low": 40
+  }
+}

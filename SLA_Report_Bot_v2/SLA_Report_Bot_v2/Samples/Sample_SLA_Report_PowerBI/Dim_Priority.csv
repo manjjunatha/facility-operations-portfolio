@@ -1,0 +1,5 @@
+﻿Priority,PriorityOrder,TargetHours,TargetDays,ResponseTargetHours
+Critical,1,48.0,2.0,1.0
+High,2,168.0,7.0,4.0
+Medium,3,336.0,14.0,24.0
+Low,4,504.0,21.0,48.0

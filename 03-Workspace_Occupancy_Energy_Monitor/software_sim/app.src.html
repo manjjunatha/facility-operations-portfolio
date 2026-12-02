@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workspace Occupancy & Energy Monitor — Software Simulator</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17202a;--mute:#5d6b7a;--line:#dde3ea;--blue:#1f4e79;--teal:#127c74;
+--ok:#1e8e3e;--warn:#c77700;--bad:#c62828;--badbg:#fdecea;--okbg:#e8f5e9;--warnbg:#fff4e0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip}
+header{background:var(--blue);color:#fff;padding:14px 22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+header h1{font-size:18px;margin:0;font-weight:650}
+header .sub{opacity:.8;font-size:12.5px}
+.hw{margin-left:auto;display:flex;align-items:center;gap:16px}
+.led{display:flex;align-items:center;gap:7px;font-size:12.5px;opacity:.95}
+.led i{width:14px;height:14px;border-radius:50%;background:#4a5866;display:inline-block;border:2px solid #ffffff55}
+.led.on i{background:#ff3b30;box-shadow:0 0 10px #ff3b30;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.led.on i{animation:none}}
+.clock{font-variant-numeric:tabular-nums;font-size:20px;font-weight:600;white-space:nowrap}
+nav{display:flex;gap:4px;padding:10px 22px 0;flex-wrap:wrap}
+nav button{border:1px solid var(--line);border-bottom:none;background:#e9edf2;padding:8px 16px;border-radius:8px 8px 0 0;cursor:pointer;font:inherit;color:var(--mute)}
+nav button.on{background:var(--card);color:var(--ink);font-weight:600}
+main{padding:0 22px 30px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:7px 11px;cursor:pointer;font:inherit;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--blue);color:#fff}
+.btn{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;font:inherit;color:inherit}
+.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn.running{background:#fff4e0;border-color:#e0a84a}
+.btn:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2e86c1;outline-offset:1px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi .l{color:var(--mute);font-size:12px}.kpi .v{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
+.hint{background:#eef6ff;border:1px solid #cfe3fb;border-radius:10px;padding:9px 12px;margin-bottom:14px;font-size:13px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.room{border:1px solid var(--line);border-radius:12px;padding:12px;transition:background .3s}
+.room.waste{background:var(--badbg);border-color:#f0b4ae}
+.room h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{font-size:11.5px;padding:2px 8px;border-radius:20px;font-weight:600;white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}.badge.empty{background:#eef1f4;color:var(--mute)}
+.badge.pending{background:var(--warnbg);color:var(--warn)}.badge.bad{background:var(--bad);color:#fff}
+.src{font-size:12px;color:var(--mute);margin:-4px 0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:22px}
+.src .tag{background:#eef1f4;border-radius:10px;padding:1px 8px}
+.src .tag.man{background:#fff4c2;color:#7a5a00}
+.src button{border:0;background:none;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.scene{height:92px;border-radius:8px;position:relative;overflow:hidden;margin-bottom:10px;background:#2b3440;transition:background .4s}
+.scene.lit{background:#fff7d6}
+.scene .ppl{position:absolute;left:10px;bottom:8px;font-size:22px;letter-spacing:2px}
+.scene .ac{position:absolute;right:10px;top:8px;font-size:12px;padding:3px 7px;border-radius:6px;background:#ffffff22;color:#cfd8e3}
+.scene.lit .ac{background:#0001;color:#555}
+.scene .ac.run{background:#127c74;color:#fff}
+.scene .pir{position:absolute;right:10px;bottom:8px;width:12px;height:12px;border-radius:50%;background:#555}
+.scene .pir.hi{background:#ff5252;box-shadow:0 0 8px #ff5252}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.ctrl .btn{padding:6px 9px;font-size:13px}
+.ctrl .btn.on{background:#fff4c2;border-color:#e0c34a}
+.ctrl .btn.acon{background:#d6f1ee;border-color:var(--teal)}
+table{border-collapse:collapse;width:100%}
+td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+th{color:var(--mute);font-weight:600;font-size:12px}
+.sens td:first-child{color:var(--mute);width:48%}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;margin-top:14px}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px}
+.box h4{margin:0 0 8px;font-size:13.5px}
+#serial{background:#101418;color:#b5f5c2;font:12px/1.5 ui-monospace,Consolas,monospace;height:220px;overflow:auto;padding:8px;border-radius:8px;white-space:pre}
+#serial .a{color:#ff8a80}
+#alerts{max-height:220px;overflow:auto}
+.scroll{overflow-x:auto}
+canvas{width:100%;display:block}
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 16px}
+.settings label{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px}
+.settings input{width:100px;padding:6px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:16px;background:#fffbe6}
+.settings input.err{border-color:var(--bad);background:#fdecea}
+.note{color:var(--mute);font-size:12.5px}
+.heat td{text-align:center;font-size:11px;padding:3px 2px;border:1px solid #fff}
+.st-OK{color:var(--ok);font-weight:600}.st-bad{color:var(--bad);font-weight:600}.st-warn{color:var(--warn);font-weight:600}
+.busy{display:inline-flex;align-items:center;gap:8px;color:var(--mute)}
+.busy i{width:14px;height:14px;border:2px solid #c9d3dd;border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#toast{position:fixed;right:20px;top:84px;background:#17202a;color:#fff;padding:10px 14px;border-radius:8px;z-index:9999;font-size:13px;max-width:380px;display:none}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Workspace Occupancy &amp; Energy Monitor</h1>
+    <div class="sub">Software version of the ESP32 system: virtual PIR, LDR and CT-clamp sensors running the same firmware logic</div>
+  </div>
+  <div class="hw">
+    <span class="led" id="led" title="Status LED (GPIO 2): on while any room is wasting energy"><i></i>Status LED</span>
+    <span class="clock" id="clock">—</span>
+  </div>
+</header>
+<nav>
+  <button class="on" data-tab="live">Live monitor</button>
+  <button data-tab="report">Energy report</button>
+  <button data-tab="settings">Settings</button>
+  <button data-tab="about">How it works</button>
+</nav>
+<main>
+<!-- ============================ LIVE ============================ -->
+<section class="panel" id="tab-live">
+  <div class="bar">
+    <span class="seg" id="speed" aria-label="Simulation speed">
+      <button data-s="0">❚❚ Pause</button><button data-s="1">1×</button><button data-s="10">10×</button>
+      <button data-s="60" class="on">60×</button><button data-s="300">300×</button>
+    </span>
+    <span class="seg" id="mode"><button data-m="auto" class="on">Auto (timetable)</button><button data-m="manual">Manual</button></span>
+    <button class="btn" id="btnScenario">▶ Demo: class leaves, lights + AC left on</button>
+    <label class="note"><input type="checkbox" id="sound" checked> buzzer sound</label>
+    <span style="flex:1"></span>
+    <button class="btn" id="btnCsv">⬇ Log CSV</button>
+    <button class="btn" id="btnAlertsCsv">⬇ Alerts CSV</button>
+    <button class="btn" id="btnReset">↺ Reset</button>
+  </div>
+  <div class="hint" id="hint">The simulated clock runs at 60× (1 real second = 1 minute). A room goes <b>Empty</b> 5 minutes after the last motion, and raises an <b>alert</b> if lights or AC stay on for 10 more minutes. Press <b>Demo</b> to see one in about 20 seconds, or use the buttons on any room.</div>
+  <div class="kpis">
+    <div class="kpi"><div class="l">Energy used in empty rooms (kWh)</div><div class="v" id="kKwh">0.00</div></div>
+    <div class="kpi"><div class="l">Waste cost (₹)</div><div class="v" id="kRs">0</div></div>
+    <div class="kpi"><div class="l">Waste alerts</div><div class="v" id="kAl">0</div></div>
+    <div class="kpi"><div class="l">Rooms wasting now</div><div class="v" id="kNow">0</div></div>
+    <div class="kpi"><div class="l">Rows logged</div><div class="v" id="kRows">0</div></div>
+  </div>
+  <div class="rooms" id="rooms"></div>
+  <div class="grid2">
+    <div class="box"><h4>Energy used in empty rooms so far (kWh)</h4><canvas id="chart" height="220"></canvas></div>
+    <div class="box"><h4>Waste alerts (buzzer + LED)</h4><div id="alerts"></div></div>
+  </div>
+  <div class="box" style="margin-top:12px"><h4>Serial monitor (115200 baud): the same lines the ESP32 prints</h4><div id="serial"></div></div>
+</section>
+
+<!-- ============================ REPORT ============================ -->
+<section class="panel hidden" id="tab-report">
+  <div class="bar">
+    <button class="btn primary" id="repLive">Analyse this session's log</button>
+    <button class="btn" id="repWeek">Analyse sample week (23–27 Nov 2026)</button>
+    <label class="btn" for="repFile">Upload CSV…</label><input type="file" id="repFile" accept=".csv,text/csv" hidden>
+    <span class="note" id="repSrc"></span>
+  </div>
+  <div class="kpis" id="repKpis"></div>
+  <div class="box"><h4>Per-room results (same formulas as the Excel Dashboard)</h4><div id="repTable" class="scroll"><p class="note">Choose a log above.</p></div></div>
+  <div class="grid2">
+    <div class="box"><h4>Daily energy used in empty rooms (kWh)</h4><canvas id="dayChart" height="240"></canvas></div>
+    <div class="box"><h4>Occupancy % by hour of day</h4><div id="heat" class="scroll"></div></div>
+  </div>
+</section>
+
+<!-- ============================ SETTINGS ============================ -->
+<section class="panel hidden" id="tab-settings">
+  <p class="note">Firmware constants and report settings. Valid changes apply immediately to the live monitor and the next report; a red box means the value was not accepted.</p>
+  <div class="settings" id="settings"></div>
+  <p style="margin-top:14px"><button class="btn" id="setDefaults">Restore defaults</button></p>
+  <p class="note">Tariff default ₹7.45/kWh = KERC FY 2026-27 LT-3(a) energy charge ₹7.10 + pension &amp; gratuity surcharge ₹0.35 (MESCOM area). Replace it with the rate on your own bill.</p>
+</section>
+
+<!-- ============================ ABOUT ============================ -->
+<section class="panel hidden" id="tab-about">
+  <h3 style="margin-top:0">How the software version works</h3>
+  <p>This page replaces the hardware with software. Each room is a <b>virtual room</b> with people, a light switch and an AC. Every simulated second, virtual sensors produce the readings the real parts would give:</p>
+  <ul>
+    <li><b>PIR (HC-SR501)</b>: a 3 s HIGH pulse whenever someone moves (about once every 40 s per person), plus a rare false trigger.</li>
+    <li><b>LDR divider</b>: about 2,300 mV from the tube lights, up to 600 mV from window daylight, plus noise. Above <i>LIGHT_ON_MV</i> = lights ON.</li>
+    <li><b>CT clamp (SCT-013-030)</b>: at 1× and 10× a 400-sample 50 Hz waveform around the 1.65 V bias is generated and its RMS is computed exactly like <code>readCtAmps()</code>. Above <i>AC_ON_AMPS</i> = AC ON.</li>
+  </ul>
+  <p>The readings go through a JavaScript port of the firmware's <code>senseRoom()</code>: no motion for <i>OCCUPANCY_TIMEOUT</i> ⇒ empty; empty with lights or AC on for <i>WASTE_GRACE</i> ⇒ one alert (buzzer + status LED) and the waste flag. Every <i>LOG_INTERVAL</i> one DATA line per room is printed and logged, with the same columns as <code>serial_logger.py</code>, so the downloaded CSV pastes straight into <code>Occupancy_Energy_Report.xlsx</code>.</p>
+  <p><b>Auto mode</b> follows a weekday timetable (lectures, lab sessions, faculty coming and going) where people sometimes forget to switch things off. Using a room's buttons takes that room off the timetable until you press <i>Back to timetable</i>. <b>Manual mode</b> takes every room off the timetable.</p>
+  <p><b>Demo</b>: a class of 35 leaves Room 101 after 2 minutes with lights and AC on. The room reads empty 5 minutes after the last motion, the alert fires 10 minutes later, and 3 minutes after that the security guard switches everything off and the room goes back to its timetable.</p>
+  <p class="note">Energy: lights kWh = empty-and-lit hours × lighting load ÷ 1000; AC kWh = Σ measured amps while empty × 230 V × 0.9 PF × interval ÷ 1000.</p>
+</section>
+</main>
+<div id="toast" role="status"></div>
+
+<script id="engine">/*ENGINE*/</script>
+<script>
+{
+const E = window.OccEngine;
+const cfg = Object.assign({}, E.DEFAULTS);
+const rooms = E.ROOMS.map(r => Object.assign({}, r));
+const COLORS = ['#1f4e79','#c77700','#127c74'];
+const START = Date.UTC(2026,10,30,8,50)/1000;   // Mon 30 Nov 2026 08:50 (simulated clock)
+const NO_ALERTS = '<p class="note">No alerts yet. A room that stays empty with lights or AC on for more than the grace period raises one.</p>';
+let S, speed = 60, mode = 'auto', audio = null;
+
+// ---------- helpers
+const $ = id => document.getElementById(id);
+const fmt = sec => new Date(sec*1000).toISOString().replace('T',' ').slice(0,19);
+const dayName = sec => ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(sec*1000).getUTCDay()];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss = s => { s=Math.max(0,Math.round(s)); const m=Math.floor(s/60); return m>=60 ? `${Math.floor(m/60)} h ${m%60} min` : `${m} min ${String(s%60).padStart(2,'0')} s`; };
+function toast(msg, ms){ const t=$('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none', ms||4500); }
+
+// ---------- sound: browsers only allow audio started by a click, so unlock it on the first one
+function unlockAudio(){ try{ audio = audio || new (window.AudioContext||window.webkitAudioContext)(); if(audio.state==='suspended') audio.resume(); }catch(e){ audio = null; } }
+document.addEventListener('pointerdown', unlockAudio, { capture: true });
+document.addEventListener('keydown', unlockAudio, { capture: true });
+function beep(){
+  if(!$('sound').checked || !audio || audio.state !== 'running') return;
+  try{ for(let i=0;i<3;i++){ const o=audio.createOscillator(), g=audio.createGain(); o.frequency.value=2300;
+      o.connect(g); g.connect(audio.destination); const t=audio.currentTime+i*0.3; g.gain.setValueAtTime(.08,t);
+      o.start(t); o.stop(t+0.15);} }catch(e){}
+}
+
+// ---------- state
+function reset(){
+  const r = E.rng((Date.now() & 0xffff) + 1);
+  S = { t: 0, r, mon: new E.Monitor(rooms, cfg), vr: rooms.map(s => new E.VirtualRoom(s, r)),
+        rows: [], alerts: [], kwh: rooms.map(()=>0), series: [], sched: {}, override: rooms.map(()=>false), scenario: null };
+  S.mon.cfg = cfg;
+  $('serial').textContent = '';
+  pushSerial('#Workspace Occupancy and Energy Monitor started (software simulator)');
+  pushSerial('#HEADER,uptime_s,room,occupied,light_on,ac_on,ac_amps,waste');
+  $('alerts').innerHTML = NO_ALERTS;
+  driveWorld(START);
+  buildRooms(); render();
+}
+function pushSerial(line, alert){
+  const el = $('serial'), stick = el.scrollHeight - el.scrollTop - el.clientHeight < 30;
+  const d = document.createElement('div'); d.textContent = line; if(alert) d.className='a';
+  el.appendChild(d); while(el.childNodes.length > 300) el.removeChild(el.firstChild);
+  if(stick) el.scrollTop = el.scrollHeight;
+}
+
+// ---------- world: timetable (auto), the user's buttons (manual / override) or the demo
+function scheduleFor(day, i){ const k = day+'-'+i; if(!S.sched[k]) S.sched[k] = E.daySchedule(i, day, S.r); return S.sched[k]; }
+function driveWorld(abs){
+  const day = Math.floor(abs/86400), hour = (abs%86400)/3600, wd = new Date(abs*1000).getUTCDay();
+  rooms.forEach((_, i) => {
+    const v = S.vr[i];
+    const sc = S.scenario;
+    if(sc && sc.room === i){
+      const el = abs - sc.t0;
+      if(el < 120){ v.people = 35; v.lights = true; v.ac = true; return; }
+      v.people = 0;
+      const st = S.mon.state[i];
+      if(st.waste && !sc.alertAt) sc.alertAt = abs;
+      if(sc.alertAt && abs - sc.alertAt >= 180){            // guard switches off 3 min after the alert
+        v.lights = false; v.ac = false; S.scenario = null; S.override[i] = mode === 'manual';
+        pushSerial(`#Demo: security guard switched off Room 101 (${fmt(abs).slice(11,16)})`);
+        updateDemoBtn(); buildSrc(i);
+        return;
+      }
+      v.lights = true; v.ac = true; return;
+    }
+    if(mode === 'manual' || S.override[i]) return;
+    const st = (wd > 0 && wd < 6) ? E.scheduleState(scheduleFor(day, i), hour) : { people: 0, lights: false, ac: false };
+    v.people = st.people; v.lights = st.lights; v.ac = st.ac;
+  });
+}
+
+function step(){
+  S.t++;
+  const abs = START + S.t;
+  driveWorld(abs);
+  const hour = (abs%86400)/3600, full = speed <= 10;
+  rooms.forEach((rm, i) => {
+    const a = S.mon.sense(i, S.t, S.vr[i].read(E.daylightAt(hour), cfg, full));
+    a.forEach(x => { const rec = { ts: fmt(abs), room: x.room, msg: x.msg }; S.alerts.push(rec);
+      pushSerial(`ALERT,${S.t},${x.room},${x.msg}`, true); addAlert(rec); beep(); });
+    const s = S.mon.state[i];
+    if(!s.occupied){ if(s.lightOn) S.kwh[i] += rm.lightW/1000/3600; if(s.acOn) S.kwh[i] += s.acAmps*cfg.voltage*cfg.powerFactor/1000/3600; }
+  });
+  if(S.t % cfg.logIntervalS === 0){
+    const ts = fmt(abs - cfg.logIntervalS);
+    S.mon.logRows().forEach(row => { S.rows.push(Object.assign({ts}, row)); pushSerial(S.mon.serialLine(S.t, row)); });
+    S.series.push(S.kwh.slice());
+    if(S.series.length > 2000) S.series = S.series.filter((_, k) => k % 2 === 0);
+  }
+}
+function addAlert(a){
+  const box = $('alerts');
+  if(box.querySelector('p')) box.innerHTML = '<table><tr><th>Time</th><th>Room</th><th>Alert</th></tr></table>';
+  const tr = document.createElement('tr');
+  [`${dayName(Date.parse(a.ts.replace(' ','T')+'Z')/1000)} ${a.ts.slice(11,16)}`, a.room, a.msg].forEach(t => { const td = document.createElement('td'); td.textContent = t; tr.appendChild(td); });
+  box.querySelector('table').appendChild(tr); box.scrollTop = box.scrollHeight;
+}
+
+// ---------- room cards
+function buildRooms(){
+  const wrap = $('rooms'); wrap.innerHTML = '';
+  rooms.forEach((rm, i) => {
+    const d = document.createElement('div'); d.className = 'room'; d.id = 'room'+i;
+    d.innerHTML = `<h3><span>${esc(rm.name)}</span><span class="badge" id="b${i}"></span></h3>
+      <div class="src" id="src${i}"></div>
+      <div class="scene" id="sc${i}"><div class="ppl" id="pp${i}"></div><div class="ac" id="ac${i}">AC</div><div class="pir" id="pir${i}" title="PIR output"></div></div>
+      <div class="ctrl">
+        <button class="btn" data-a="in" data-i="${i}">+ person</button><button class="btn" data-a="out" data-i="${i}">− person</button>
+        <button class="btn" data-a="empty" data-i="${i}">Everyone leaves</button>
+        <button class="btn" data-a="light" data-i="${i}" id="bl${i}">💡 Lights</button><button class="btn" data-a="ac" data-i="${i}" id="ba${i}">❄ AC</button>
+      </div>
+      <table class="sens">
+        <tr><td>PIR output</td><td id="s_pir${i}"></td></tr>
+        <tr><td>LDR (mV) → lights</td><td id="s_ldr${i}"></td></tr>
+        <tr><td>CT clamp (A RMS) → AC</td><td id="s_ct${i}"></td></tr>
+        <tr><td>Last motion</td><td id="s_lm${i}"></td></tr>
+        <tr><td>Waste timer</td><td id="s_wt${i}"></td></tr>
+        <tr><td>Used while empty</td><td id="s_kw${i}"></td></tr>
+      </table>`;
+    wrap.appendChild(d); buildSrc(i);
+  });
+}
+function buildSrc(i){
+  const el = $('src'+i); if(!el) return;
+  if(S.scenario && S.scenario.room === i) el.innerHTML = '<span class="tag man">Demo running</span>';
+  else if(mode === 'manual') el.innerHTML = '<span class="tag man">Manual control</span>';
+  else if(S.override[i]) el.innerHTML = `<span class="tag man">Your control</span><button data-back="${i}">Back to timetable</button>`;
+  else el.innerHTML = '<span class="tag">Following timetable</span>';
+}
+$('rooms').addEventListener('click', e => {
+  const back = e.target.closest('[data-back]');
+  if(back){ const i = +back.dataset.back; S.override[i] = false; buildSrc(i); driveWorld(START + S.t); render(); return; }
+  const b = e.target.closest('.ctrl .btn'); if(!b) return;
+  const i = +b.dataset.i, v = S.vr[i], a = b.dataset.a;
+  if(S.scenario && S.scenario.room === i){ S.scenario = null; updateDemoBtn(); }
+  if(mode === 'auto' && !S.override[i]){ S.override[i] = true; toast(`${rooms[i].name} is now under your control. Use "Back to timetable" on its card to return it.`); }
+  if(a==='in'){ v.people++; v.pirHigh = 3; }
+  if(a==='out') v.people = Math.max(0, v.people-1);
+  if(a==='empty') v.people = 0;
+  if(a==='light') v.lights = !v.lights;
+  if(a==='ac') v.ac = !v.ac;
+  buildSrc(i); render();
+});
+
+function render(){
+  const abs = START + S.t;
+  $('clock').textContent = `${dayName(abs)} ${fmt(abs).slice(0,16)}`;
+  let now = 0;
+  rooms.forEach((rm, i) => {
+    const s = S.mon.state[i], v = S.vr[i];
+    const b = $('b'+i);
+    const pending = !s.occupied && (s.lightOn||s.acOn) && s.wasteStart && !s.waste;
+    b.className = 'badge ' + (s.waste ? 'bad' : pending ? 'pending' : s.occupied ? 'ok' : 'empty');
+    b.textContent = s.waste ? 'ENERGY WASTE' : pending ? 'Empty, lights/AC on' : s.occupied ? 'Occupied' : (s.everMotion || S.t > 0 ? 'Empty' : 'Starting');
+    $('room'+i).classList.toggle('waste', s.waste);
+    if(s.waste) now++;
+    $('sc'+i).classList.toggle('lit', v.lights);
+    $('pp'+i).textContent = v.people ? '🧍'.repeat(Math.min(v.people,8)) + (v.people>8?` ×${v.people}`:'') : '';
+    const ac = $('ac'+i); ac.classList.toggle('run', v.ac); ac.textContent = v.ac ? 'AC running' : 'AC off';
+    $('pir'+i).classList.toggle('hi', v.pirHigh>0);
+    $('bl'+i).classList.toggle('on', v.lights); $('bl'+i).setAttribute('aria-pressed', v.lights);
+    $('ba'+i).classList.toggle('acon', v.ac); $('ba'+i).setAttribute('aria-pressed', v.ac);
+    $('s_pir'+i).textContent = v.pirHigh>0 ? 'HIGH (motion)' : 'LOW';
+    $('s_ldr'+i).textContent = S.t ? `${s.ldrMv} mV → ${s.lightOn?'ON':'off'}` : '—';
+    $('s_ct'+i).textContent = S.t ? `${s.acAmps.toFixed(2)} A → ${s.acOn?'ON':'off'}` : '—';
+    $('s_lm'+i).textContent = s.everMotion ? mmss(S.t - s.lastMotion)+' ago' : 'none yet';
+    $('s_wt'+i).textContent = s.wasteStart ? (s.waste ? `alert sent, wasting for ${mmss(S.t - s.wasteStart - cfg.wasteGraceS)}` : `alert in ${mmss(cfg.wasteGraceS - (S.t - s.wasteStart))}`)
+      : (!s.occupied ? '—' : (v.lights || v.ac) ? `room reads empty in ${mmss(cfg.occupancyTimeoutS - (S.t - s.lastMotion))} if no one moves, alert 10 min later` : '—');
+    $('s_kw'+i).textContent = `${S.kwh[i].toFixed(3)} kWh · ₹${(S.kwh[i]*cfg.tariff).toFixed(2)}`;
+  });
+  $('led').classList.toggle('on', now > 0);
+  const tot = S.kwh.reduce((a,b)=>a+b,0);
+  $('kKwh').textContent = tot.toFixed(2);
+  $('kRs').textContent = (tot*cfg.tariff).toFixed(0);
+  $('kAl').textContent = S.alerts.length;
+  $('kNow').textContent = now;
+  $('kRows').textContent = S.rows.length.toLocaleString('en-IN');
+  drawLine();
+}
+
+// ---------- charts
+// The drawing height is kept in data-h: reading the height attribute back after scaling it for the
+// screen's pixel ratio would grow the canvas every frame on screens with display scaling.
+function setupCanvas(c){ const dpr = window.devicePixelRatio||1, w = c.clientWidth;
+  if(!c.dataset.h) c.dataset.h = c.getAttribute('height'); const h = +c.dataset.h; c.style.height = h + 'px';
+  if(c.width !== Math.round(w*dpr) || c.height !== Math.round(h*dpr)){ c.width = Math.round(w*dpr); c.height = Math.round(h*dpr); }
+  const g = c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,w,h); return [g,w,h]; }
+function legend(g, w, y, names){ // wraps onto a second line on narrow screens
+  g.font='11px system-ui'; let x = 40, row = 0;
+  names.forEach((n,i)=>{ const tw = g.measureText(n).width + 30; if(x + tw > w && x > 40){ x = 40; row++; }
+    g.fillStyle=COLORS[i]; g.fillRect(x, y + row*14 - 9, 10, 10); g.fillStyle='#17202a'; g.fillText(n, x+14, y + row*14); x += tw; });
+  return row;
+}
+function drawLine(){
+  const c = $('chart'); if(!c.clientWidth) return;
+  const [g,w,h] = setupCanvas(c);
+  const rowsL = w < 470 ? 1 : 0, pad = {l:40,r:10,t:10,b:24 + rowsL*14}, data = S.series;
+  const max = Math.max(0.05, ...data.map(d=>Math.max(...d)));
+  g.strokeStyle='#e3e8ee'; g.fillStyle='#5d6b7a'; g.font='11px system-ui'; g.lineWidth=1;
+  for(let k=0;k<=4;k++){ const y = pad.t+(h-pad.t-pad.b)*(1-k/4); g.beginPath(); g.moveTo(pad.l,y); g.lineTo(w-pad.r,y); g.stroke(); g.fillText((max*k/4).toFixed(2), 4, y+4); }
+  if(data.length > 1) rooms.forEach((rm,i)=>{ g.strokeStyle=COLORS[i]; g.lineWidth=2; g.beginPath();
+    data.forEach((d,k)=>{ const x = pad.l+(w-pad.l-pad.r)*k/(data.length-1), y = pad.t+(h-pad.t-pad.b)*(1-d[i]/max); k?g.lineTo(x,y):g.moveTo(x,y); }); g.stroke(); });
+  else { g.fillStyle='#5d6b7a'; g.fillText('The line starts after the first minute is logged.', pad.l+8, pad.t+20); }
+  legend(g, w, h - 4 - rowsL*14, rooms.map(r=>r.name));
+}
+
+// ---------- main loop
+let last = performance.now(), acc = 0;
+function loop(ts){
+  const dt = Math.min(0.25, Math.max(0, (ts-last)/1000)); last = ts;
+  acc += dt*speed;
+  let n = Math.floor(acc); acc -= n;
+  const t0 = performance.now();
+  while(n-- > 0){ step(); if(performance.now()-t0 > 30){ acc = 0; break; } }
+  render();
+  requestAnimationFrame(loop);
+}
+
+// ---------- controls
+function setSpeed(s){
+  speed = s; document.querySelectorAll('#speed button').forEach(x=>x.classList.toggle('on', +x.dataset.s===s));
+  $('hint').firstChild.textContent = s === 0 ? 'Paused. ' : `The simulated clock runs at ${s}× (1 real second = ${s===1?'1 second':s===10?'10 seconds':s===60?'1 minute':'5 minutes'}). `;
+}
+document.querySelectorAll('#speed button').forEach(b => b.onclick = () => setSpeed(+b.dataset.s));
+document.querySelectorAll('#mode button').forEach(b => b.onclick = () => {
+  mode = b.dataset.m; S.override = rooms.map(()=>false);
+  document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('on', x===b));
+  if(mode === 'auto') driveWorld(START + S.t);
+  rooms.forEach((_, i) => buildSrc(i)); render();
+});
+function updateDemoBtn(){
+  const b = $('btnScenario'), on = !!S.scenario;
+  b.textContent = on ? '■ Stop demo' : '▶ Demo: class leaves, lights + AC left on';
+  b.classList.toggle('running', on);
+}
+$('btnScenario').onclick = () => {
+  if(S.scenario){ S.scenario = null; S.override[0] = mode === 'manual'; driveWorld(START + S.t); updateDemoBtn(); buildSrc(0); render(); return; }
+  S.scenario = { room: 0, t0: START + S.t, alertAt: 0 }; S.override[0] = false;
+  if(speed === 0 || speed > 60) setSpeed(60);
+  updateDemoBtn(); buildSrc(0);
+  toast('Demo started: the class leaves Room 101 in 2 minutes (simulated). Watch the card: Empty after 5 min, alert 10 min later.');
+};
+$('btnReset').onclick = () => { reset(); updateDemoBtn(); };
+
+// ---------- downloads: the hosted page needs the "downloads" capability; a local file uses a normal link
+let dl = null;
+try{ if(window.claude && window.claude.use) window.claude.use('downloads').then(x => { dl = x; }).catch(()=>{}); }catch(e){}
+async function download(name, text){
+  if(dl){ try{ await dl.save({ filename: name, data: text }); toast(name + ' saved.'); return; }
+    catch(e){ toast('Download was cancelled or blocked.'); return; } }
+  try{ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text],{type:'text/csv'})); a.download = name;
+       document.body.appendChild(a); a.click(); a.remove(); toast(name + ' downloaded (check your Downloads folder).'); }
+  catch(e){ toast('This browser blocked the download.'); }
+}
+$('btnCsv').onclick = () => { if(!S.rows.length){ toast('Nothing logged yet: one row per room is logged every simulated minute.'); return; } download('occupancy_log.csv', E.toCsv(S.rows)); };
+$('btnAlertsCsv').onclick = () => { if(!S.alerts.length){ toast('No alerts yet.'); return; } download('alerts.csv', 'Timestamp,Room,Message\n'+S.alerts.map(a=>`${a.ts},${a.room},${a.msg}`).join('\n')+'\n'); };
+
+// ---------- tabs
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on', x===b));
+  document.querySelectorAll('main > section').forEach(s=>s.classList.add('hidden'));
+  $('tab-'+b.dataset.tab).classList.remove('hidden');
+  if(b.dataset.tab==='report'){ if(lastReport) showReport(...lastReport); else $('repWeek').click(); }
+});
+
+// ---------- settings
+const SET = [
+  ['occupancyTimeoutS','No motion ⇒ empty (s)',1,10],['wasteGraceS','Waste grace period (s)',1,10],['logIntervalS','Log interval (s)',1,1],
+  ['lightOnMv','LIGHT_ON_MV (mV)',10,1],['acOnAmps','AC_ON_AMPS (A)',0.1,0.01],['tariff','Tariff (₹/kWh)',0.01,0],
+  ['voltage','Mains voltage (V)',1,1],['powerFactor','AC power factor',0.01,0.01],['workStart','Working hours start',1,0],
+  ['workEnd','Working hours end',1,1],['underUse','Under-use threshold (0–1)',0.01,0],['projectionDays','Projection days',1,1]];
+function buildSettings(){
+  const sw = $('settings'); sw.innerHTML = '';
+  SET.forEach(([k,l,st,min]) => { const lab = document.createElement('label'); lab.innerHTML = `<span>${l}</span><input type="number" step="${st}" min="${min}" value="${cfg[k]}" data-k="${k}">`; sw.appendChild(lab); });
+  rooms.forEach((rm,i) => { const lab = document.createElement('label'); lab.innerHTML = `<span>${esc(rm.name)} lighting (W)</span><input type="number" step="10" min="0" value="${rm.lightW}" data-room="${i}">`; sw.appendChild(lab); });
+}
+$('settings').addEventListener('input', e => {
+  const el = e.target, v = parseFloat(el.value), min = parseFloat(el.min);
+  let ok = el.value.trim() !== '' && isFinite(v) && v >= min;
+  if(el.dataset.k === 'workStart' || el.dataset.k === 'workEnd') ok = ok && v <= 24;
+  if(el.dataset.k === 'underUse' || el.dataset.k === 'powerFactor') ok = ok && v <= 1;
+  if(el.dataset.k === 'logIntervalS') ok = ok && Number.isInteger(v);
+  el.classList.toggle('err', !ok); if(!ok) return;
+  if(el.dataset.k) cfg[el.dataset.k] = v; else rooms[+el.dataset.room].lightW = v;
+});
+$('setDefaults').onclick = () => { Object.assign(cfg, E.DEFAULTS); E.ROOMS.forEach((r,i)=>rooms[i].lightW = r.lightW); buildSettings(); toast('Defaults restored.'); };
+
+// ---------- report (the sample week is simulated in a background worker so the page never freezes)
+let lastReport = null, weekCache = null, weekBusy = false;
+function showReport(rows, label, ivS){
+  lastReport = [rows, label, ivS];
+  const res = E.analyse(rows, rooms, Object.assign({}, cfg, {logIntervalS: ivS}));
+  $('repSrc').textContent = `${label}: ${rows.length.toLocaleString('en-IN')} rows, ${res.total.daysLogged.toFixed(2)} days`;
+  const k = [['Energy used in empty rooms (kWh)',res.total.kwh.toFixed(2)],['Waste cost (₹)',res.total.cost.toFixed(0)],
+    [`Projected (₹ / ${cfg.projectionDays} d)`,res.total.projected.toFixed(0)],['Working-hrs utilisation',(res.total.utilisation*100).toFixed(1)+'%'],
+    ['Waste alert hours',res.total.wasteAlertH.toFixed(1)],['Days logged',res.total.daysLogged.toFixed(2)]];
+  $('repKpis').innerHTML = k.map(([l,v])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('');
+  const cls = s => s==='OK'?'st-OK': /waste/i.test(s)?'st-bad':'st-warn';
+  $('repTable').innerHTML = '<table><tr><th>Room</th><th>Logged h</th><th>Occupied h</th><th>Utilisation</th><th>Lights on, empty h</th><th>AC on, empty h</th><th>Alert h</th><th>Lights kWh</th><th>AC kWh</th><th>Total kWh</th><th>₹</th><th>₹ projected</th><th>Status</th></tr>' +
+    res.rooms.map(r=>`<tr><td>${esc(r.room)}</td><td>${r.loggedH.toFixed(1)}</td><td>${r.occupiedH.toFixed(1)}</td><td>${(r.utilisation*100).toFixed(1)}%</td><td>${r.lightsEmptyH.toFixed(2)}</td><td>${r.acEmptyH.toFixed(2)}</td><td>${r.wasteAlertH.toFixed(2)}</td><td>${r.lightsKwh.toFixed(2)}</td><td>${r.acKwh.toFixed(2)}</td><td><b>${r.kwh.toFixed(2)}</b></td><td>${r.cost.toFixed(0)}</td><td>${r.projected.toFixed(0)}</td><td class="${cls(r.status)}">${r.status}</td></tr>`).join('') + '</table>';
+  const c = $('dayChart');
+  if(c.clientWidth){
+    const [g,w,h] = setupCanvas(c); const days = Object.keys(res.byDay).sort();
+    const rowsL = w < 470 ? 1 : 0, pad={l:40,r:10,t:10,b:40+rowsL*14};
+    const max = Math.max(0.1,...days.map(d=>res.byDay[d].reduce((a,b)=>a+b,0)));
+    g.font='11px system-ui'; g.strokeStyle='#e3e8ee'; g.fillStyle='#5d6b7a'; g.lineWidth=1;
+    for(let q=0;q<=4;q++){ const y=pad.t+(h-pad.t-pad.b)*(1-q/4); g.beginPath(); g.moveTo(pad.l,y); g.lineTo(w-pad.r,y); g.stroke(); g.fillText((max*q/4).toFixed(1),4,y+4); }
+    const bw = (w-pad.l-pad.r)/Math.max(1,days.length), step = Math.ceil(days.length / Math.max(1, Math.floor((w-pad.l)/44)));
+    days.forEach((d,j)=>{ let y0 = h-pad.b; res.byDay[d].forEach((v,i)=>{ const hh=(h-pad.t-pad.b)*v/max; g.fillStyle=COLORS[i]; g.fillRect(pad.l+j*bw+bw*0.2, y0-hh, bw*0.6, hh); y0-=hh; });
+      if(j % step === 0){ g.fillStyle='#17202a'; g.textAlign='center'; g.fillText(d.slice(5), pad.l+j*bw+bw*0.5, h-pad.b+14); g.textAlign='start'; } });
+    legend(g, w, h - 4 - rowsL*14, rooms.map(r=>r.name));
+  }
+  let hm = '<table class="heat"><tr><th>Hour</th>'+rooms.map(r=>`<th>${esc(r.name.split(' - ')[0])}</th>`).join('')+'</tr>';
+  for(let hr=7; hr<20; hr++){ hm += `<tr><td>${hr}:00</td>`+res.hourOcc.map(rr=>{ const [o,n]=rr[hr]; const p=n?o/n:0; return `<td style="background:rgba(18,124,116,${(0.08+p*0.9).toFixed(2)});color:${p>0.5?'#fff':'#17202a'}">${n?Math.round(p*100)+'%':''}</td>`; }).join('')+'</tr>'; }
+  $('heat').innerHTML = hm+'</table><p class="note">07:00–19:00 shown.</p>';
+}
+const WEEK = { startDate:{y:2026,m:11,d:23}, days:5, seed:2026, extraEvents:[{day:2,room:1,acOffHour:23.5,lightsOffHour:19},{day:3,room:0,lightsOffHour:19.5}] };
+function runWeekInWorker(onProgress){
+  return new Promise((resolve, reject) => {
+    let w;
+    try{
+      const src = $('engine').textContent + `\nonmessage = e => { const E = self.OccEngine; const o = e.data; o.onDay = d => postMessage({ day: d });
+        const r = E.simulateWeek(o); postMessage({ rows: r.rows }); };`;
+      w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+    }catch(e){ reject(e); return; }
+    w.onmessage = e => { if(e.data.rows){ resolve(e.data.rows); w.terminate(); } else onProgress(e.data.day); };
+    w.onerror = e => { e.preventDefault && e.preventDefault(); w.terminate(); reject(e); };
+    w.postMessage(WEEK);
+  });
+}
+$('repLive').onclick = () => { if(!S.rows.length){ toast('No rows logged yet. Let the live monitor run for a minute or two first.'); return; } showReport(S.rows, 'This session', cfg.logIntervalS); };
+$('repWeek').onclick = async () => {
+  if(weekCache){ showReport(weekCache, 'Sample week 23–27 Nov 2026 (software-generated)', 60); return; }
+  if(weekBusy) return; weekBusy = true; $('repWeek').disabled = true;
+  const busy = d => { $('repSrc').innerHTML = `<span class="busy"><i></i>Simulating the sample week… ${d === undefined ? '' : `day ${d+1} of 5 done`}</span>`; };
+  busy();
+  try{ weekCache = await runWeekInWorker(busy); }
+  catch(e){ // no workers here: run it in slices of one day so the page stays responsive
+    weekCache = await new Promise(res => setTimeout(() => res(E.simulateWeek(WEEK).rows), 30));
+  }
+  weekBusy = false; $('repWeek').disabled = false;
+  showReport(weekCache, 'Sample week 23–27 Nov 2026 (software-generated)', 60);
+};
+$('repFile').onchange = e => { const f = e.target.files[0]; if(!f) return; f.text().then(t => {
+  const rows = E.parseCsv(t); e.target.value = '';
+  if(!rows.length){ toast('No data rows found. Expected columns: Timestamp,Room,Occupied,Light_On,AC_On,AC_Amps,Waste_Flag'); return; }
+  const known = new Set(rooms.map(r=>r.name)); const used = rows.filter(r=>known.has(r.room)).length;
+  if(!used){ toast('None of the room names match Settings. Rename the rooms in the CSV to: ' + rooms.map(r=>r.name).join(', '), 8000); return; }
+  const t0 = Date.parse(rows[0].ts.replace(' ','T')+'Z'), t1 = rows.slice(1).map(x=>Date.parse(x.ts.replace(' ','T')+'Z')).find(t=>t>t0);
+  showReport(rows, f.name, t1 ? (t1-t0)/1000 : 60); }); };
+window.addEventListener('resize', () => { if(lastReport && !$('tab-report').classList.contains('hidden')) showReport(...lastReport); });
+
+window.__sim = { get S(){return S;}, step, cfg, setSpeed, get speed(){return speed;} };
+buildSettings();
+reset();
+requestAnimationFrame(t => { last = t; requestAnimationFrame(loop); });
+}
+</script>
+</body>
+</html>

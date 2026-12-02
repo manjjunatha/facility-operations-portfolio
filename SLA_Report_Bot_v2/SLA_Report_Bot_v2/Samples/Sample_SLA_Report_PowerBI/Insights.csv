@@ -1,0 +1,11 @@
+﻿Order,Type,Finding,Suggested action
+0,What happened,Overall SLA compliance is 72.0% against a 90% target (RED). 327 closed tickets met the SLA and 127 breached it.,About 82 more tickets would have needed to close on time to reach 90%.
+1,What happened,"133 tickets are still open: 93 overdue, 4 at risk (≥75% of target used), 25 on hold. Oldest open ticket: 176 days.",Work the 'Open Overdue' sheet from the top; it is sorted by days overdue.
+2,Why,"Weakest priority: Critical, at 62.8% compliance (target 2 days, median TAT 1.5 days).","Check whether Critical tickets are being picked up and escalated fast enough, or whether the target is realistic."
+3,Why,"Pareto: 6 of 8 categories (AC Not Cooling, Plumbing, Housekeeping, Painting…) cause 80% of all breaches.",Focus improvement on these few categories.
+4,Trend,"Compliance moved from 75.3% (Oct 2026) to 87.8% (Nov 2026), up 12.5 points. Best month: Nov 2026 (87.8%); worst: Jun 2026 (65.5%).","Note: the latest month may still have open tickets, which can move its figure."
+5,Trend,Last 3 months: 167 tickets raised vs 136 closed — the backlog is growing.,"If raised keeps exceeding closed, add capacity before compliance drops."
+6,Why,28% of breaches missed the target by a small margin (≤1 day or ≤10% of target); median overrun is 3.2 days.,Near misses are the cheapest wins: an at-risk alert at 75% of target can turn many into 'Met'.
+7,Backlog,74% of the open backlog is older than 30 days.,"Review old tickets: close, escalate or cancel them."
+8,What happened,Busiest location: Block A with 132 tickets (22.3% of all).,
+9,Data quality,6 errors and 2 warnings found; 4 tickets could not be scored and are listed on the Data Quality sheet.,Fix these at source so next month's report is complete.

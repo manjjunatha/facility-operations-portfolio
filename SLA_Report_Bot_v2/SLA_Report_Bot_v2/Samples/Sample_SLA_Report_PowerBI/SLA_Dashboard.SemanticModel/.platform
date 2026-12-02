@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SLA_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ec045193-e89d-4409-82a1-f33466859900"
+  }
+}

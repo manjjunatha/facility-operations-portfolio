@@ -1,0 +1,9 @@
+﻿Severity,Issue,Source Row,Ticket ID
+Error,Created date unreadable: 'abc',610,9003
+Warning,Priority value 'whenever' not recognised; fallback rules used,614,9006
+Error,Duplicate ticket ID with different details; later copy excluded,612,1001
+Error,Closed date is before created date,608,9001
+Error,Status says closed but closed date is missing,609,9002
+Error,Created date missing,610,9003
+Error,Created date missing,611,9004
+Warning,Created date is after the as-of date (future date?),613,9005

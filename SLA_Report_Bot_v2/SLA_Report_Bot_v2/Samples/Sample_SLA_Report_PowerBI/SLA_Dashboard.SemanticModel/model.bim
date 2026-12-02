@@ -1,0 +1,847 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "Fact_Tickets",
+        "lineageTag": "bd2ef6c6-ae56-41cb-80a7-defb35fc11a4",
+        "columns": [
+          {
+            "name": "TicketID",
+            "dataType": "string",
+            "sourceColumn": "TicketID",
+            "summarizeBy": "none",
+            "lineageTag": "b87e069e-aee9-4a7f-ad55-24e12fd693c0"
+          },
+          {
+            "name": "SourceRow",
+            "dataType": "int64",
+            "sourceColumn": "SourceRow",
+            "summarizeBy": "none",
+            "lineageTag": "3d415466-8fcb-4a49-87ce-689e26997689",
+            "formatString": "0"
+          },
+          {
+            "name": "CreatedDateTime",
+            "dataType": "dateTime",
+            "sourceColumn": "CreatedDateTime",
+            "summarizeBy": "none",
+            "lineageTag": "1c395cfd-b135-4374-b7b7-e17071a2aefb",
+            "formatString": "yyyy-mm-dd hh:nn"
+          },
+          {
+            "name": "CreatedDate",
+            "dataType": "dateTime",
+            "sourceColumn": "CreatedDate",
+            "summarizeBy": "none",
+            "lineageTag": "0c5c5a22-5f23-4bca-8b84-223b03c89f6e",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "ClosedDateTime",
+            "dataType": "dateTime",
+            "sourceColumn": "ClosedDateTime",
+            "summarizeBy": "none",
+            "lineageTag": "bcee5b78-033d-4495-9783-cf802d33fe87",
+            "formatString": "yyyy-mm-dd hh:nn"
+          },
+          {
+            "name": "ClosedDate",
+            "dataType": "dateTime",
+            "sourceColumn": "ClosedDate",
+            "summarizeBy": "none",
+            "lineageTag": "9ba9dd48-42b2-4920-8f43-5ae2991ddcf1",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "DueDateTime",
+            "dataType": "dateTime",
+            "sourceColumn": "DueDateTime",
+            "summarizeBy": "none",
+            "lineageTag": "2b1bce0d-381c-47c9-bba5-63d7d662810d",
+            "formatString": "yyyy-mm-dd hh:nn"
+          },
+          {
+            "name": "Status",
+            "dataType": "string",
+            "sourceColumn": "Status",
+            "summarizeBy": "none",
+            "lineageTag": "be7c96c2-9f87-49fe-85e9-f4d601365d38"
+          },
+          {
+            "name": "StatusGroup",
+            "dataType": "string",
+            "sourceColumn": "StatusGroup",
+            "summarizeBy": "none",
+            "lineageTag": "0dc8b509-7638-4266-91a0-efc4ee1169c7"
+          },
+          {
+            "name": "Priority",
+            "dataType": "string",
+            "sourceColumn": "Priority",
+            "summarizeBy": "none",
+            "lineageTag": "1345b40d-01ec-461e-9b19-466e9b2fb631",
+            "sortByColumn": "PriorityOrder"
+          },
+          {
+            "name": "PriorityOrder",
+            "dataType": "int64",
+            "sourceColumn": "PriorityOrder",
+            "summarizeBy": "none",
+            "lineageTag": "f841c9d2-2862-463e-9ff0-9792e7dd434f",
+            "formatString": "0"
+          },
+          {
+            "name": "PriorityRule",
+            "dataType": "string",
+            "sourceColumn": "PriorityRule",
+            "summarizeBy": "none",
+            "lineageTag": "4d4d54ae-5456-4e3b-ac81-2cd32b021ec1"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "summarizeBy": "none",
+            "lineageTag": "8b78cae1-0d49-4610-b463-b0e2c8030fbd"
+          },
+          {
+            "name": "Location",
+            "dataType": "string",
+            "sourceColumn": "Location",
+            "summarizeBy": "none",
+            "lineageTag": "3efd36e9-8bef-4a89-a894-c198bf1b4656"
+          },
+          {
+            "name": "Assignee",
+            "dataType": "string",
+            "sourceColumn": "Assignee",
+            "summarizeBy": "none",
+            "lineageTag": "5ca091cd-7be1-4577-b3a2-f368ec006553"
+          },
+          {
+            "name": "SLATargetHours",
+            "dataType": "double",
+            "sourceColumn": "SLATargetHours",
+            "summarizeBy": "none",
+            "lineageTag": "bf94a90c-8760-4c44-b82e-f9361e9dc146",
+            "formatString": "0.00"
+          },
+          {
+            "name": "SLATargetDays",
+            "dataType": "double",
+            "sourceColumn": "SLATargetDays",
+            "summarizeBy": "none",
+            "lineageTag": "d4f264d0-a78d-4db0-90f6-ecf41c128010",
+            "formatString": "0.00"
+          },
+          {
+            "name": "TATDays",
+            "dataType": "double",
+            "sourceColumn": "TATDays",
+            "summarizeBy": "none",
+            "lineageTag": "ae67a794-39ef-4600-bb5b-e5731191dc27",
+            "formatString": "0.00"
+          },
+          {
+            "name": "DaysOpen",
+            "dataType": "double",
+            "sourceColumn": "DaysOpen",
+            "summarizeBy": "none",
+            "lineageTag": "e65cad78-41e8-4d7f-abff-db59e7813009",
+            "formatString": "0.00"
+          },
+          {
+            "name": "OverrunDays",
+            "dataType": "double",
+            "sourceColumn": "OverrunDays",
+            "summarizeBy": "none",
+            "lineageTag": "abfea8e7-207c-4cb7-b087-268b32f70b9e",
+            "formatString": "0.00"
+          },
+          {
+            "name": "SLAStatus",
+            "dataType": "string",
+            "sourceColumn": "SLAStatus",
+            "summarizeBy": "none",
+            "lineageTag": "52a26a85-8aba-40ab-b815-40897f3d335a"
+          },
+          {
+            "name": "IsMet",
+            "dataType": "int64",
+            "sourceColumn": "IsMet",
+            "summarizeBy": "none",
+            "lineageTag": "d15a369c-d4e1-4432-9ab4-9d435190e482",
+            "formatString": "0"
+          },
+          {
+            "name": "IsBreached",
+            "dataType": "int64",
+            "sourceColumn": "IsBreached",
+            "summarizeBy": "none",
+            "lineageTag": "ef1463e6-77d5-4b19-9186-eba345974649",
+            "formatString": "0"
+          },
+          {
+            "name": "IsOpen",
+            "dataType": "int64",
+            "sourceColumn": "IsOpen",
+            "summarizeBy": "none",
+            "lineageTag": "89f0ef3c-6804-4ead-8244-edf7f249ed9d",
+            "formatString": "0"
+          },
+          {
+            "name": "IsOverdue",
+            "dataType": "int64",
+            "sourceColumn": "IsOverdue",
+            "summarizeBy": "none",
+            "lineageTag": "3622d98d-ac34-48e1-8adf-9988ada86a15",
+            "formatString": "0"
+          },
+          {
+            "name": "IsAtRisk",
+            "dataType": "int64",
+            "sourceColumn": "IsAtRisk",
+            "summarizeBy": "none",
+            "lineageTag": "252832fd-737d-4a5a-bf9d-ff067fef6438",
+            "formatString": "0"
+          },
+          {
+            "name": "IsOnHold",
+            "dataType": "int64",
+            "sourceColumn": "IsOnHold",
+            "summarizeBy": "none",
+            "lineageTag": "d91b7a3a-f293-408b-9a64-7848b205d8f6",
+            "formatString": "0"
+          },
+          {
+            "name": "IsExcluded",
+            "dataType": "int64",
+            "sourceColumn": "IsExcluded",
+            "summarizeBy": "none",
+            "lineageTag": "8d204061-be00-4482-8b12-92480fa6ad7b",
+            "formatString": "0"
+          },
+          {
+            "name": "IsDataIssue",
+            "dataType": "int64",
+            "sourceColumn": "IsDataIssue",
+            "summarizeBy": "none",
+            "lineageTag": "f1d6f090-a61b-4aa9-9d35-1c954e6a84ac",
+            "formatString": "0"
+          },
+          {
+            "name": "AgingBucket",
+            "dataType": "string",
+            "sourceColumn": "AgingBucket",
+            "summarizeBy": "none",
+            "lineageTag": "e8345093-8f6e-4975-9871-c52d848808c8",
+            "sortByColumn": "AgingOrder"
+          },
+          {
+            "name": "AgingOrder",
+            "dataType": "int64",
+            "sourceColumn": "AgingOrder",
+            "summarizeBy": "none",
+            "lineageTag": "fc97b0da-0fc8-4004-aca8-8c0ce379d668",
+            "formatString": "0"
+          },
+          {
+            "name": "CreatedWeekday",
+            "dataType": "string",
+            "sourceColumn": "CreatedWeekday",
+            "summarizeBy": "none",
+            "lineageTag": "a25586cc-6190-4ed1-b2e7-a784ddfb310b",
+            "sortByColumn": "CreatedWeekdayNo"
+          },
+          {
+            "name": "CreatedWeekdayNo",
+            "dataType": "int64",
+            "sourceColumn": "CreatedWeekdayNo",
+            "summarizeBy": "none",
+            "lineageTag": "f47bb280-6952-4323-8c67-657e2b430d55",
+            "formatString": "0"
+          },
+          {
+            "name": "CreatedShift",
+            "dataType": "string",
+            "sourceColumn": "CreatedShift",
+            "summarizeBy": "none",
+            "lineageTag": "e4e5a48a-8f85-4d5c-a93f-80c81f3b9e6e"
+          },
+          {
+            "name": "ResponseHours",
+            "dataType": "double",
+            "sourceColumn": "ResponseHours",
+            "summarizeBy": "none",
+            "lineageTag": "cd23a425-8391-4262-9e7c-117e7c520465",
+            "formatString": "0.00"
+          },
+          {
+            "name": "ResponseSLA",
+            "dataType": "string",
+            "sourceColumn": "ResponseSLA",
+            "summarizeBy": "none",
+            "lineageTag": "615cdba1-d849-46b3-9ecd-3c8012964d61"
+          },
+          {
+            "name": "IsResponseMet",
+            "dataType": "int64",
+            "sourceColumn": "IsResponseMet",
+            "summarizeBy": "none",
+            "lineageTag": "57bb2c12-f046-4bce-87de-c3b3467e01f3",
+            "formatString": "0"
+          },
+          {
+            "name": "IsResponseBreached",
+            "dataType": "int64",
+            "sourceColumn": "IsResponseBreached",
+            "summarizeBy": "none",
+            "lineageTag": "2fb9b66c-1dd7-454e-8883-40f73aa3e8e0",
+            "formatString": "0"
+          },
+          {
+            "name": "IsReopened",
+            "dataType": "int64",
+            "sourceColumn": "IsReopened",
+            "summarizeBy": "none",
+            "lineageTag": "221cb6d1-546d-4140-830a-d0a4a74ab468",
+            "formatString": "0"
+          },
+          {
+            "name": "Reason",
+            "dataType": "string",
+            "sourceColumn": "Reason",
+            "summarizeBy": "none",
+            "lineageTag": "348583b3-dee0-486e-823a-4219d69a0823"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact_Tickets",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"Fact_Tickets.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Blanks = Table.ReplaceValue(Promoted, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),",
+                "    Typed = Table.TransformColumnTypes(Blanks, {{\"TicketID\", type text}, {\"SourceRow\", Int64.Type}, {\"CreatedDateTime\", type datetime}, {\"CreatedDate\", type date}, {\"ClosedDateTime\", type datetime}, {\"ClosedDate\", type date}, {\"DueDateTime\", type datetime}, {\"Status\", type text}, {\"StatusGroup\", type text}, {\"Priority\", type text}, {\"PriorityOrder\", Int64.Type}, {\"PriorityRule\", type text}, {\"Category\", type text}, {\"Location\", type text}, {\"Assignee\", type text}, {\"SLATargetHours\", type number}, {\"SLATargetDays\", type number}, {\"TATDays\", type number}, {\"DaysOpen\", type number}, {\"OverrunDays\", type number}, {\"SLAStatus\", type text}, {\"IsMet\", Int64.Type}, {\"IsBreached\", Int64.Type}, {\"IsOpen\", Int64.Type}, {\"IsOverdue\", Int64.Type}, {\"IsAtRisk\", Int64.Type}, {\"IsOnHold\", Int64.Type}, {\"IsExcluded\", Int64.Type}, {\"IsDataIssue\", Int64.Type}, {\"AgingBucket\", type text}, {\"AgingOrder\", Int64.Type}, {\"CreatedWeekday\", type text}, {\"CreatedWeekdayNo\", Int64.Type}, {\"CreatedShift\", type text}, {\"ResponseHours\", type number}, {\"ResponseSLA\", type text}, {\"IsResponseMet\", Int64.Type}, {\"IsResponseBreached\", Int64.Type}, {\"IsReopened\", Int64.Type}, {\"Reason\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Tickets",
+            "expression": "COUNTROWS ( Fact_Tickets )",
+            "lineageTag": "89293081-7253-4fe6-b3d4-7232edebca3a",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Tickets in Scope",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Tickets ), Fact_Tickets[IsExcluded] = 0 )",
+            "lineageTag": "22085be8-641b-42b2-bd88-32136f954506",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Met",
+            "expression": "SUM ( Fact_Tickets[IsMet] )",
+            "lineageTag": "f8ae2d87-eac9-4566-9f4f-76dea86ad429",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Breached",
+            "expression": "SUM ( Fact_Tickets[IsBreached] )",
+            "lineageTag": "f1641fef-8c2d-4814-8aad-7f499650d534",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Closed Scored",
+            "expression": "[Met] + [Breached]",
+            "lineageTag": "40425e5b-7a50-4201-8896-ac971dfa88dd",
+            "formatString": "#,0"
+          },
+          {
+            "name": "SLA Compliance %",
+            "expression": "DIVIDE ( [Met], [Closed Scored] )",
+            "lineageTag": "96c5ce2c-1763-46d7-b55b-a89177226c52",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Compliance Target",
+            "expression": "0.9",
+            "lineageTag": "c5567998-9c6a-4c66-8d22-ded0e75d2278",
+            "formatString": "0%"
+          },
+          {
+            "name": "SLA RAG",
+            "expression": "VAR c = [SLA Compliance %] RETURN SWITCH ( TRUE (), ISBLANK ( c ), \"No data\", c >= [Compliance Target], \"GREEN\", c >= [Compliance Target] - 0.1, \"AMBER\", \"RED\" )",
+            "lineageTag": "bdc7a5ad-6b8d-488f-a8ce-bec68852083a"
+          },
+          {
+            "name": "RAG Colour",
+            "expression": "SWITCH ( [SLA RAG], \"GREEN\", \"#2E7D32\", \"AMBER\", \"#F9A825\", \"RED\", \"#C62828\", \"#9E9E9E\" )",
+            "lineageTag": "96795a89-014a-436f-827a-3d8d8df7bbd1"
+          },
+          {
+            "name": "Breach Rate %",
+            "expression": "DIVIDE ( [Breached], [Closed Scored] )",
+            "lineageTag": "2b0e860d-beb7-4e8d-8de3-2d647455fec6",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Open Tickets",
+            "expression": "SUM ( Fact_Tickets[IsOpen] )",
+            "lineageTag": "d69aec80-d0a8-40ed-8c32-4ad73be3a685",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Open Overdue",
+            "expression": "SUM ( Fact_Tickets[IsOverdue] )",
+            "lineageTag": "ed0cc3cd-7d1e-4b75-a1b4-b4ffbc89082c",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Open At Risk",
+            "expression": "SUM ( Fact_Tickets[IsAtRisk] )",
+            "lineageTag": "35b1a387-17c0-4554-a106-ce7dbe687547",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Open On Hold",
+            "expression": "SUM ( Fact_Tickets[IsOnHold] )",
+            "lineageTag": "70134a96-7cc7-4a57-9972-a695b85ef9aa",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Data Issues",
+            "expression": "SUM ( Fact_Tickets[IsDataIssue] )",
+            "lineageTag": "fdfaf506-3f3c-4246-8229-d530f9228d6b",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Avg TAT (days)",
+            "expression": "AVERAGE ( Fact_Tickets[TATDays] )",
+            "lineageTag": "cebfe6e0-f9b2-4510-af3b-6f8f786b7a84",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Median TAT (days)",
+            "expression": "MEDIAN ( Fact_Tickets[TATDays] )",
+            "lineageTag": "65f4559a-83d4-4bfc-a76d-764a1ad643c1",
+            "formatString": "0.0"
+          },
+          {
+            "name": "P90 TAT (days)",
+            "expression": "PERCENTILEX.INC ( FILTER ( Fact_Tickets, NOT ISBLANK ( Fact_Tickets[TATDays] ) ), Fact_Tickets[TATDays], 0.9 )",
+            "lineageTag": "941c1c23-275e-4a10-879e-8acba5927e8f",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Avg Overrun (days)",
+            "expression": "CALCULATE ( AVERAGE ( Fact_Tickets[OverrunDays] ), Fact_Tickets[IsBreached] = 1 )",
+            "lineageTag": "6e9735d5-7c59-4e22-9d83-ae2ed63e22d9",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Days Overdue",
+            "expression": "CALCULATE ( SUM ( Fact_Tickets[OverrunDays] ), Fact_Tickets[IsOverdue] = 1 )",
+            "lineageTag": "772c6793-908c-43cb-9cfc-0dcd27a5e285",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Expected Breaches",
+            "expression": "[Closed Scored] * CALCULATE ( [Breach Rate %], ALLSELECTED () )",
+            "lineageTag": "c4a02244-7652-4e48-97a1-5467e3992490",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Excess Breaches",
+            "expression": "[Breached] - [Expected Breaches]",
+            "lineageTag": "7a715d90-59a9-4bf9-bc58-7a56f04f6c23",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Breach Lift",
+            "expression": "DIVIDE ( [Breach Rate %], CALCULATE ( [Breach Rate %], ALLSELECTED () ) )",
+            "lineageTag": "367eeb53-8975-414c-a705-9e292e5aa481",
+            "formatString": "0.00x"
+          },
+          {
+            "name": "Share of Breaches %",
+            "expression": "DIVIDE ( [Breached], CALCULATE ( [Breached], ALLSELECTED () ) )",
+            "lineageTag": "fb9d55dd-813d-44f9-8c26-3b90b74ca496",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Compliance Prev Month",
+            "expression": "CALCULATE ( [SLA Compliance %], DATEADD ( Dim_Date[Date], -1, MONTH ) )",
+            "lineageTag": "c09fa81c-ec0c-4c45-a9c2-057d9a815d6a",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Compliance MoM Change",
+            "expression": "IF ( ISBLANK ( [Compliance Prev Month] ), BLANK (), [SLA Compliance %] - [Compliance Prev Month] )",
+            "lineageTag": "0cdf98bf-5db4-4ecf-a49f-aeb238a998f4",
+            "formatString": "+0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Tickets Raised",
+            "expression": "[Tickets in Scope]",
+            "lineageTag": "0e2583d2-1223-4da5-8d9d-cc2963d995df",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Tickets Closed",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Tickets ), USERELATIONSHIP ( Fact_Tickets[ClosedDate], Dim_Date[Date] ), Fact_Tickets[IsExcluded] = 0, NOT ISBLANK ( Fact_Tickets[ClosedDate] ) )",
+            "lineageTag": "9d451893-f05d-46db-bb26-4428c4ac89de",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Response Compliance %",
+            "expression": "DIVIDE ( SUM ( Fact_Tickets[IsResponseMet] ), SUM ( Fact_Tickets[IsResponseMet] ) + SUM ( Fact_Tickets[IsResponseBreached] ) )",
+            "lineageTag": "0dbccbff-fb52-461c-b392-0a066d4d3d6f",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Reopen Rate %",
+            "expression": "DIVIDE ( SUM ( Fact_Tickets[IsReopened] ), [Closed Scored] )",
+            "lineageTag": "19c5bfb2-22b0-46f0-b611-2a49bca16a55",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "Dim_Date",
+        "lineageTag": "591e99da-7eb5-4426-b2a3-5ae4bf2e43d5",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "3ebbb214-87f9-4b29-942d-b9e7232cdf18",
+            "formatString": "yyyy-mm-dd",
+            "isKey": true
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none",
+            "lineageTag": "703cd648-4515-4e91-aa8d-995ff5950292",
+            "formatString": "0"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "string",
+            "sourceColumn": "Quarter",
+            "summarizeBy": "none",
+            "lineageTag": "76553a1d-2492-4ffc-8836-8d9b1838e881"
+          },
+          {
+            "name": "MonthNo",
+            "dataType": "int64",
+            "sourceColumn": "MonthNo",
+            "summarizeBy": "none",
+            "lineageTag": "0e600499-bdc6-4ef9-a89e-d00c4343c1f8",
+            "formatString": "0"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "summarizeBy": "none",
+            "lineageTag": "556f03a0-62fc-479b-bcd0-e155735abe57",
+            "sortByColumn": "MonthNo"
+          },
+          {
+            "name": "YearMonth",
+            "dataType": "string",
+            "sourceColumn": "YearMonth",
+            "summarizeBy": "none",
+            "lineageTag": "3e36deb6-d642-4d17-9b8e-22527cf4bc56"
+          },
+          {
+            "name": "MonthStart",
+            "dataType": "dateTime",
+            "sourceColumn": "MonthStart",
+            "summarizeBy": "none",
+            "lineageTag": "a1d61b16-ee26-43a2-a936-c6f8dc6ffc7c",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "WeekdayNo",
+            "dataType": "int64",
+            "sourceColumn": "WeekdayNo",
+            "summarizeBy": "none",
+            "lineageTag": "7f45e402-07e9-443f-9010-aa7388ff504a",
+            "formatString": "0"
+          },
+          {
+            "name": "Weekday",
+            "dataType": "string",
+            "sourceColumn": "Weekday",
+            "summarizeBy": "none",
+            "lineageTag": "f0c01787-d1d9-4891-a72f-ae61ffc0a63b",
+            "sortByColumn": "WeekdayNo"
+          },
+          {
+            "name": "IsWeekend",
+            "dataType": "int64",
+            "sourceColumn": "IsWeekend",
+            "summarizeBy": "none",
+            "lineageTag": "28680125-184b-4af4-869b-4e9d60c13c0c",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"Dim_Date.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Blanks = Table.ReplaceValue(Promoted, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),",
+                "    Typed = Table.TransformColumnTypes(Blanks, {{\"Date\", type date}, {\"Year\", Int64.Type}, {\"Quarter\", type text}, {\"MonthNo\", Int64.Type}, {\"Month\", type text}, {\"YearMonth\", type text}, {\"MonthStart\", type date}, {\"WeekdayNo\", Int64.Type}, {\"Weekday\", type text}, {\"IsWeekend\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "Dim_Priority",
+        "lineageTag": "6c7c949a-98d1-4cd7-9915-c3b5dc3ada44",
+        "columns": [
+          {
+            "name": "Priority",
+            "dataType": "string",
+            "sourceColumn": "Priority",
+            "summarizeBy": "none",
+            "lineageTag": "eac5e30e-c0fe-4353-a75a-54a63802856e",
+            "sortByColumn": "PriorityOrder"
+          },
+          {
+            "name": "PriorityOrder",
+            "dataType": "int64",
+            "sourceColumn": "PriorityOrder",
+            "summarizeBy": "none",
+            "lineageTag": "7e01b25c-1252-4e47-aa8f-b013e440d5b5",
+            "formatString": "0"
+          },
+          {
+            "name": "TargetHours",
+            "dataType": "double",
+            "sourceColumn": "TargetHours",
+            "summarizeBy": "none",
+            "lineageTag": "9cd03a5a-4c08-4763-a130-700e25e0e578",
+            "formatString": "0.00"
+          },
+          {
+            "name": "TargetDays",
+            "dataType": "double",
+            "sourceColumn": "TargetDays",
+            "summarizeBy": "none",
+            "lineageTag": "53570d32-5fb7-45d6-9307-17f2f3b687e0",
+            "formatString": "0.00"
+          },
+          {
+            "name": "ResponseTargetHours",
+            "dataType": "double",
+            "sourceColumn": "ResponseTargetHours",
+            "summarizeBy": "none",
+            "lineageTag": "65faf6df-167d-4221-8edb-8d88252f1407",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Priority",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"Dim_Priority.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Blanks = Table.ReplaceValue(Promoted, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),",
+                "    Typed = Table.TransformColumnTypes(Blanks, {{\"Priority\", type text}, {\"PriorityOrder\", Int64.Type}, {\"TargetHours\", type number}, {\"TargetDays\", type number}, {\"ResponseTargetHours\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Insights",
+        "lineageTag": "5d640035-ad60-4a59-9987-a0a490f6e185",
+        "columns": [
+          {
+            "name": "Order",
+            "dataType": "int64",
+            "sourceColumn": "Order",
+            "summarizeBy": "none",
+            "lineageTag": "fac3fd36-cd89-4438-a820-6ddcdf6eb703",
+            "formatString": "0"
+          },
+          {
+            "name": "Type",
+            "dataType": "string",
+            "sourceColumn": "Type",
+            "summarizeBy": "none",
+            "lineageTag": "45941ce6-a8ce-4fb6-9c6c-d9311b08aa5c"
+          },
+          {
+            "name": "Finding",
+            "dataType": "string",
+            "sourceColumn": "Finding",
+            "summarizeBy": "none",
+            "lineageTag": "d5c6ef28-afac-4f64-99f4-45bf05067c0b"
+          },
+          {
+            "name": "Suggested action",
+            "dataType": "string",
+            "sourceColumn": "Suggested action",
+            "summarizeBy": "none",
+            "lineageTag": "8271133d-3b25-461b-93a9-7a65f31cf5fa"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Insights",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"Insights.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Blanks = Table.ReplaceValue(Promoted, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),",
+                "    Typed = Table.TransformColumnTypes(Blanks, {{\"Order\", Int64.Type}, {\"Type\", type text}, {\"Finding\", type text}, {\"Suggested action\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Data_Quality",
+        "lineageTag": "008195f1-6459-47c1-aa34-6d692d385f9e",
+        "columns": [
+          {
+            "name": "Severity",
+            "dataType": "string",
+            "sourceColumn": "Severity",
+            "summarizeBy": "none",
+            "lineageTag": "6c4d1c35-b518-49ff-b50f-b13c3652ead5"
+          },
+          {
+            "name": "Issue",
+            "dataType": "string",
+            "sourceColumn": "Issue",
+            "summarizeBy": "none",
+            "lineageTag": "df950a17-3151-4225-ae3f-c9500cbe0c90"
+          },
+          {
+            "name": "Source Row",
+            "dataType": "int64",
+            "sourceColumn": "Source Row",
+            "summarizeBy": "none",
+            "lineageTag": "f58c7c7c-cfc3-42e7-8278-01fcbcf046b4",
+            "formatString": "0"
+          },
+          {
+            "name": "Ticket ID",
+            "dataType": "string",
+            "sourceColumn": "Ticket ID",
+            "summarizeBy": "none",
+            "lineageTag": "4cc249d1-55e8-45ed-8376-c5683804b9bb"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Data_Quality",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"Data_Quality.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Blanks = Table.ReplaceValue(Promoted, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),",
+                "    Typed = Table.TransformColumnTypes(Blanks, {{\"Severity\", type text}, {\"Issue\", type text}, {\"Source Row\", Int64.Type}, {\"Ticket ID\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "52a68e13-c1de-4e71-a655-31f9ead4fa93",
+        "fromTable": "Fact_Tickets",
+        "fromColumn": "CreatedDate",
+        "toTable": "Dim_Date",
+        "toColumn": "Date"
+      },
+      {
+        "name": "fb902ba1-3324-4757-be0b-cb0b296edb7e",
+        "fromTable": "Fact_Tickets",
+        "fromColumn": "ClosedDate",
+        "toTable": "Dim_Date",
+        "toColumn": "Date",
+        "isActive": false
+      },
+      {
+        "name": "cb9622b7-1edb-475d-aea6-fa1603b748e3",
+        "fromTable": "Fact_Tickets",
+        "fromColumn": "Priority",
+        "toTable": "Dim_Priority",
+        "toColumn": "Priority"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "lineageTag": "600efb84-9eef-4adb-b8ac-3c47963c5a40",
+        "expression": "\"/home/claude/pkg/SLA_Report_Bot_v2/Samples/Sample_SLA_Report_PowerBI/\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DataFolder\", \"Fact_Tickets\", \"Dim_Date\", \"Dim_Priority\", \"Insights\", \"Data_Quality\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBIDesktopVersion",
+        "value": "2.130"
+      }
+    ]
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "version": 1,
+  "author": "Manjunatha P",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": -260,
+      "left": -520,
+      "attrs": {
+        "delayTime": "3",
+        "inhibitTime": "1"
+      }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -180,
+      "left": -560,
+      "attrs": {
+        "lux": "50"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "ct1",
+      "top": -140,
+      "left": -330,
+      "attrs": {
+        "value": "0"
+      }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir2",
+      "top": -30,
+      "left": -520,
+      "attrs": {
+        "delayTime": "3",
+        "inhibitTime": "1"
+      }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr2",
+      "top": 50,
+      "left": -560,
+      "attrs": {
+        "lux": "50"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "ct2",
+      "top": 90,
+      "left": -330,
+      "attrs": {
+        "value": "0"
+      }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir3",
+      "top": 200,
+      "left": -520,
+      "attrs": {
+        "delayTime": "3",
+        "inhibitTime": "1"
+      }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr3",
+      "top": 280,
+      "left": -560,
+      "attrs": {
+        "lux": "50"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "ct3",
+      "top": 320,
+      "left": -330,
+      "attrs": {
+        "value": "0"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -120,
+      "left": 260,
+      "attrs": {
+        "volume": "0.1"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 60,
+      "left": 260,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 130,
+      "left": 200,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "pir1:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "pir1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pir1:OUT",
+      "esp:27",
+      "green",
+      []
+    ],
+    [
+      "ldr1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "ldr1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ldr1:AO",
+      "esp:32",
+      "green",
+      []
+    ],
+    [
+      "ct1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "ct1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ct1:SIG",
+      "esp:33",
+      "green",
+      []
+    ],
+    [
+      "pir2:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "pir2:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pir2:OUT",
+      "esp:26",
+      "orange",
+      []
+    ],
+    [
+      "ldr2:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "ldr2:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ldr2:AO",
+      "esp:34",
+      "orange",
+      []
+    ],
+    [
+      "ct2:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "ct2:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ct2:SIG",
+      "esp:35",
+      "orange",
+      []
+    ],
+    [
+      "pir3:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "pir3:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pir3:OUT",
+      "esp:25",
+      "blue",
+      []
+    ],
+    [
+      "ldr3:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "ldr3:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ldr3:AO",
+      "esp:VP",
+      "blue",
+      []
+    ],
+    [
+      "ct3:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "ct3:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ct3:SIG",
+      "esp:VN",
+      "blue",
+      []
+    ],
+    [
+      "bz1:2",
+      "esp:14",
+      "purple",
+      []
+    ],
+    [
+      "bz1:1",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "led1:A",
+      "r1:2",
+      "red",
+      []
+    ],
+    [
+      "r1:1",
+      "esp:2",
+      "red",
+      []
+    ],
+    [
+      "led1:C",
+      "esp:GND.2",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
